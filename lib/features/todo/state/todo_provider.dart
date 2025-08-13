@@ -1,27 +1,28 @@
 import 'package:flutter/foundation.dart';
 import '../data/todo_model.dart';
-import 'package:uid/uuid.dart';
+import 'package:uuid/uuid.dart';
 
-class todoProvider with ChangeNotifier {
-  final Lits<Todo> _todos = [];
+class TodoProvider with ChangeNotifier {
+  final List<Todo> _todos = [];
 
   List<Todo> get todos => _todos;
 
-  void addTodo(String Title) {
-    final newTodo = Todo(id: const Uid().v4(), title: title);
+  void addTodo(String title) {
+    final newTodo = Todo(id: const Uuid().v4(), title: title,isDone: false);
     _todos.add(newTodo);
     notifyListeners();
   }
 
-  void toggleTodoStauts(String id) {
+  void toggleTodoStatus(String id) {
     final index = _todos.indexWhere((todo) => todo.id == id);
     if (index != -1) {
-      _todos[index] = _todos[index].copyWith(isDone: !_todos[index].isDone);
+      _todos[index] =
+          _todos[index].copyWith(isDone: !_todos[index].isDone);
       notifyListeners();
     }
   }
 
-  void deletTodo(String id) {
+  void deleteTodo(String id) {
     _todos.removeWhere((todo) => todo.id == id);
     notifyListeners();
   }
